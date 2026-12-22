@@ -30,6 +30,16 @@ jobs:
       - name: Test NetKit
         run: swift test --package-path Packages/NetKit
 
+      - name: Build the package for apps that embed Pingscape
+        run: |
+          # Before the Xcode project exists: it would win over Package.swift.
+          # The package leaves out files the app has (Siri, widgets), so only
+          # this build notices a file that needs one of them.
+          xcodebuild \
+            -scheme Pingscape \
+            -destination 'generic/platform=iOS Simulator' \
+            build CODE_SIGNING_ALLOWED=NO
+
       - name: Generate the Xcode project
         run: |
           brew install xcodegen
