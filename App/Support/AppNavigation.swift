@@ -35,7 +35,9 @@ final class AppNavigation {
         tab = .tools
     }
 
+    #if !SWIFT_PACKAGE
     /// A page from a deep link. A tool opens with its field as it was.
+    /// Only in the app: an embedding app owns its URLs, and `AppPage` is not in the package.
     func open(_ page: AppPage) {
         switch page {
         case .overview: tab = .overview
@@ -45,4 +47,5 @@ final class AppNavigation {
             if let tool = ToolKind(rawValue: page.rawValue) { open(tool, target: "") }
         }
     }
+    #endif
 }

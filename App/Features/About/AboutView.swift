@@ -68,7 +68,9 @@ struct AboutView: View {
                 }
                 permissions
                 Section("More") {
+                    #if !SWIFT_PACKAGE
                     NavigationLink("Shortcuts and Siri") { ShortcutsHelpView() }
+                    #endif
                     Button("Show introduction again") { showsOnboarding = true }
                         .accessibilityIdentifier("about.intro")
                     NavigationLink("Diagnostic dump") { DiagnosticDumpView() }
@@ -95,7 +97,9 @@ struct AboutView: View {
                 }
             }
             .navigationTitle("About")
+            #if !SWIFT_PACKAGE
             .navigationDestination(isPresented: $showsShortcutsHelp) { ShortcutsHelpView() }
+            #endif
             .pingscapeCloseButton()
             .fullScreenCover(isPresented: $showsOnboarding) {
                 OnboardingView { showsOnboarding = false }

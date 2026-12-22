@@ -19,6 +19,7 @@ let package = Package(
             dependencies: ["NetKit"],
             path: "App",
             exclude: [
+                "Features/About/ShortcutsHelpView.swift",
                 "Info.plist",
                 "Intents",
                 "Pingscape.entitlements",
